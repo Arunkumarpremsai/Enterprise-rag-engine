@@ -1,0 +1,31 @@
+
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Uncomment below to use GPU (requires NVIDIA container toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  api:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - DB_PATH=/app/data/db
+    
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:

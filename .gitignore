@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Database & Models (Too large for GitHub)
+data/db/
+*.pkl
+*.bin
+
+# Environment variables
+.env
+.venv/

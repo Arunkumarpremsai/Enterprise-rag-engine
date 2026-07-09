@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rag-api
+  template:
+    metadata:
+      labels:
+        app: rag-api
+    spec:
+      containers:
+      - name: rag-api
+        image: rag-api:v1
+        imagePullPolicy: Never # Use local docker image
+        ports:
+        - containerPort: 80
+        env:
+        - name: OLLAMA_HOST
+          value: "http://ollama-service:11434" # K8s internal DNS!
+        - name: DB_PATH
+          value: "/app/data/db"
+        - name: PYTHONUNBUFFERED
+          value: "1"
